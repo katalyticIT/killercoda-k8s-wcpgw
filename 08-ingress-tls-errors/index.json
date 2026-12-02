@@ -1,0 +1,27 @@
+{
+  "title": "08. What Could Possibly Go Wrong? Ingress & TLS Errors",
+  "description": "Diagnose and fix an Ingress routing failure caused by a mismatched backend Service port and verify TLS configuration.",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Investigate & Try Yourself",
+        "text": "step1.md"
+      },
+      {
+        "title": "Guided Solution",
+        "text": "step2.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  }
+}
