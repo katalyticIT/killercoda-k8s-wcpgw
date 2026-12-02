@@ -21,17 +21,18 @@ Start by setting the `wcpgw-configerr` namespace as your current context namespa
    kubectl get pod <pod-name> -o yaml | less
    ```
 
-3. **Inspect Pod events and existing ConfigMaps/Secrets:**
-   Look at `Events` to see which `ConfigMap` or `Secret` could not be found, and check what config objects exist in the namespace.
+3. **Inspect Pod events and look for existing ConfigMaps:**
+   Look at `Events` to see which `ConfigMap` could not be found, and check what ConfigMaps already exist in the namespace (and inspect their keys/values):
    ```bash
    kubectl describe pod <pod-name>
-   kubectl get configmap,secret
+   kubectl get configmap
+   kubectl get configmap <configmap-name> -o yaml
    ```
 
 ## Your Task
 
-1. Find out which `ConfigMap` or `Secret` is missing or misreferenced by `billing-worker`.
-2. Create the missing `ConfigMap` `billing-config` in `wcpgw-configerr` (for example with `BILLING_CURRENCY=EUR`) or update the Deployment so its referenced `ConfigMap` exists.
+1. Identify which `ConfigMap` `billing-worker` expects and check which ConfigMaps already exist in `wcpgw-configerr`.
+2. Decide whether to create the missing `billing-config` (`BILLING_CURRENCY=EUR`) or point `billing-worker` to an existing ConfigMap in the namespace.
 3. Verify that all `billing-worker` Pods transition to `Running` and `1/1` ready.
 
 When you are ready, move on to **Step 2: Guided Solution**—no check is required to proceed.

@@ -3,6 +3,11 @@ set -euo pipefail
 
 kubectl create namespace wcpgw-configerr --dry-run=client -o yaml | kubectl apply -f -
 
+kubectl create configmap us-billing-config \
+  --namespace=wcpgw-configerr \
+  --from-literal=BILLING_CURRENCY=USD \
+  --dry-run=client -o yaml | kubectl apply -f -
+
 cat <<'EOF' | kubectl apply -f -
 apiVersion: apps/v1
 kind: Deployment
