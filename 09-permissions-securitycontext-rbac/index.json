@@ -1,0 +1,27 @@
+{
+  "title": "09. What Could Possibly Go Wrong? SecurityContext & RBAC Permissions",
+  "description": "Diagnose and fix container filesystem permission errors under readOnlyRootFilesystem and inspect RBAC permissions.",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Investigate & Try Yourself",
+        "text": "step1.md"
+      },
+      {
+        "title": "Guided Solution",
+        "text": "step2.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  }
+}
