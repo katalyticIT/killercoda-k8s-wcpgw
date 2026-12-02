@@ -1,0 +1,27 @@
+{
+  "title": "07. What Could Possibly Go Wrong? DNS & Service Discovery",
+  "description": "Diagnose and fix Service discovery and connectivity failures caused by a mismatched Service label selector.",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Investigate & Try Yourself",
+        "text": "step1.md"
+      },
+      {
+        "title": "Guided Solution",
+        "text": "step2.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  }
+}
