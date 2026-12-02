@@ -33,6 +33,7 @@ spec:
                   chunks.append("x" * (5 * 1024 * 1024))
                   print(f"Allocated {(i + 1) * 5} MiB", flush=True)
                   time.sleep(1)
+              print("Loop complete.", flush=True)
               while True:
                   time.sleep(30)
           resources:
