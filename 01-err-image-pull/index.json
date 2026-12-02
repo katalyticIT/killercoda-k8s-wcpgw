@@ -12,8 +12,7 @@
     "steps": [
       {
         "title": "Investigate & Try Yourself",
-        "text": "step1.md",
-        "verify": "verify.sh"
+        "text": "step1.md"
       },
       {
         "title": "Guided Solution",

@@ -4,12 +4,13 @@ Start in the `wcpgw-imgpull` namespace and find out why `web-frontend` cannot pu
 
 ## Basic Commands to Use
 
-1. **Change to the namespace wher the pods fail:""
+0. **Switch your current context to the `wcpgw-imgpull` namespace:**
    ```bash
    kubectl config set-context --current --namespace=wcpgw-imgpull
    ```
+   Verify with kubectl config view --minify --output 'jsonpath={..namespace}' that it prints wcpgw-imgpull.
 
-2. **List Pods and their current status:**
+1. **List Pods and their current status:**
    Check which Pods are failing and how many restarts/attempts have occurred.
    ```bash
    kubectl get pods
@@ -33,8 +34,9 @@ Start in the `wcpgw-imgpull` namespace and find out why `web-frontend` cannot pu
    ```
 
 ## Your Task
-* Identify the exact image reference causing ErrImagePull / ImagePullBackOff.
-* Decide whether the issue is a bad image name/tag, a missing secret, or a registry problem.
-* Update the web-frontend Deployment in wcpgw-imgpull to use a valid nginx tag (for example nginx:1.27-alpine) and verify that all Pods reach Running and Ready.
+1. Identify the exact image reference causing ErrImagePull / ImagePullBackOff.
+2. Decide whether the issue is a bad image name/tag, a missing secret, or a registry problem.
+3. Update the web-frontend Deployment in wcpgw-imgpull to use a valid nginx tag (for example nginx:1.27-alpine) and verify that all Pods reach Running and Ready.
 
-When you are ready—or if you want to walk through the exact commands—click `Check` or move to Step 2: Guided Solution.
+When you are ready, move on to Step 2: Guided Solution.
+
