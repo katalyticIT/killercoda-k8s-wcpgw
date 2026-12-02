@@ -1,0 +1,28 @@
+{
+  "title": "01. What Could Possibly Go Wrong? ErrImagePull & ImagePullBackOff",
+  "description": "Diagnose and fix a Deployment stuck in ErrImagePull / ImagePullBackOff caused by a bad image tag.",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Investigate & Try Yourself",
+        "text": "step1.md",
+        "verify": "verify.sh"
+      },
+      {
+        "title": "Guided Solution",
+        "text": "step2.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  }
+}
