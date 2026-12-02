@@ -1,24 +1,55 @@
+# What Could Possibly Go Wrong? — Kubernetes Scenarios (`killercoda-k8s-wcpgw`)
 
-# daily business with k8s - what could possible go wrong?
+Hands-on KillerCoda scenarios designed for **application operators, testers, and developers** to practice diagnosing and fixing common Kubernetes failures in real-world workflows.
 
-Repository with some [killercoda](https://killercoda.com) scenarios showing how
-to analyze your kubernetes resources once things don't work out as expected.
+- **Repository:** `git@github.com:katalyticIT/killercoda-k8s-wcpgw.git`
+- **KillerCoda Collection:** `https://killercoda.com/creator/scenarios/what-could-possibly-go-wrong`
 
+## How Each Scenario Is Structured
 
-## Lizenz (License)
+Every scenario follows a two-step guided flow so learners can practice independently first and fall back to clickable commands when needed:
 
-Dieses Repository steht unter einer Dual-Lizenz, um sowohl den ausführbaren Code als auch die didaktischen Inhalte optimal nutzbar zu machen:
+1. **Introduction & Background (`intro.md` + `setup.sh`):** Introduces the realistic incident, why it happens across development, testing, and operations, and provisions the broken workload in a dedicated namespace.
+2. **Step 1 — Investigate & Try Yourself (`step1.md`):** Sets the current `kubectl` context to the scenario namespace, provides core inspection commands (`kubectl get pods`, `kubectl get pod <pod-name> -o yaml | less`, `kubectl describe`, logs/events/probes/resources), and asks the learner to diagnose and fix the issue without a blocking check.
+3. **Step 2 — Guided Solution (`step2.md` + `verify.sh`):** Lets learners press **Check** immediately if they already solved the problem in Step 1, or click `{{exec}}` command blocks to walk through diagnosis, `vi` (`kubectl edit`) or `kubectl patch` fixes, and verification.
 
-* **Code & Konfigurationen (Apache-2.0):** Alle Skripte (`*.sh`), Konfigurationsdateien (`*.json`, `*.yaml`, `*.yml`), Dockerfiles sowie Code-Beispiele stehen unter der **Apache License, Version 2.0**. Den vollständigen Lizenztext findest du in der Datei [`LICENSE`](./LICENSE) (bzw. [`LICENSE-CODE`](./LICENSE-CODE)).
-* **Dokumentation & Lerninhalte (CC BY 4.0):** Alle erklärenden Texte, Aufgabenstellungen (`*.md`) sowie Diagramme und Bilder stehen unter der **Creative Commons Attribution 4.0 International (CC BY 4.0)** Lizenz. Den vollständigen Lizenztext findest du in der Datei [`LICENSE-DOCS`](./LICENSE-DOCS).
+## Scenarios Overview
 
+| # | Directory | Scenario Title | Namespace | Failure Mode & Fix |
+|---|---|---|---|---|
+| 01 | `01-err-image-pull/` | ErrImagePull & ImagePullBackOff | `wcpgw-imgpull` | Bad image tag (`nginx:1.999-nonexistent`); update to a valid tag (`nginx:1.27-alpine`). |
+| 02 | `02-crash-loop-backoff/` | CrashLoopBackOff | `wcpgw-crashloop` | Container exits immediately (`exit 1`) on startup; fix `args` so the worker stays running. |
+| 03 | `03-oom-killed/` | OOMKilled (Exit Code 137) | `wcpgw-oomkilled` | Memory limit (`32Mi`) too low for workload allocation; raise `resources.limits.memory`. |
+| 04 | `04-pending-scheduling/` | Pending Pods & Scheduling | `wcpgw-pending` | Unsatisfiable `nodeSelector` (`accelerator: gpu-v100-nonexistent`); remove or adjust selector. |
+| 05 | `05-create-container-config-error/` | CreateContainerConfigError | `wcpgw-configerr` | Missing `ConfigMap` (`billing-config`); create `billing-config` (`EUR`) or switch to `us-billing-config` (`USD`). |
+| 06 | `06-failed-probes/` | Failed Liveness & Readiness Probes | `wcpgw-probes` | `readinessProbe` hits `/readyz` (`404`) instead of `/healthz` (`200`); fix probe path and check `Endpoints`. |
+| 07 | `07-dns-service-discovery/` | DNS & Service Discovery | `wcpgw-dns` | `Service` selector (`app: inventory-api-v99`) mismatches Pods (`app: inventory-api`); fix selector and verify `Endpoints`. |
+| 08 | `08-ingress-tls-errors/` | Ingress & TLS Errors | `wcpgw-ingress` | `Ingress` targets backend port `8080` instead of `80` (`502 Bad Gateway`); fix backend port and verify TLS/routing. |
+| 09 | `09-permissions-securitycontext-rbac/` | SecurityContext & RBAC Permissions | `wcpgw-perms` | `readOnlyRootFilesystem: true` blocks writing `/var/log/audit-agent`; add `emptyDir` mount and inspect `kubectl auth can-i`. |
+| 10 | `10-storage-mount-issues/` | Storage & Mount Issues | `wcpgw-storage` | `metrics-pvc` uses `storageClassName: fast-storage-nonexistent` instead of `standard`; update class so PVC binds and Pod runs. |
 
-This repository is released under a dual licence to ensure that both the executable code and the educational content can be used to their full potential:
+## Repository Structure
 
-* **Code & Configurations (Apache 2.0):** All scripts (`*.sh`), configuration files (`*.json`, `*.yaml`, `*.yml`), Dockerfiles and code examples are licensed under the **Apache Licence, Version 2.0**. The full licence text can be found in the [`LICENSE`](./LICENSE) file (or [`LICENSE-CODE`](./LICENSE-CODE)).
-* **Documentation & Learning Materials (CC BY 4.0):** All explanatory texts, exercises (`*.md`), as well as diagrams and images are licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** licence. You can find the full licence text in the file [`LICENSE-DOCS`](./LICENSE-DOCS).
+```text
+.
+├── README.md
+├── 01-err-image-pull/
+├── 02-crash-loop-backoff/
+├── 03-oom-killed/
+├── 04-pending-scheduling/
+├── 05-create-container-config-error/
+├── 06-failed-probes/
+├── 07-dns-service-discovery/
+├── 08-ingress-tls-errors/
+├── 09-permissions-securitycontext-rbac/
+└── 10-storage-mount-issues/
+```
 
-Copyright © 2026 Bernd Künnen / katalytic IT.
-Alle Rechte vorbehalten, soweit nicht durch die oben genannten Lizenzen eingeräumt.
-All rights reserved, except as granted by the licences mentioned above.
+Each scenario directory contains `index.json`, `setup.sh`, `intro.md`, `step1.md`, `step2.md`, `verify.sh`, and `finish.md`.
 
+## Dual Licensing
+
+This repository uses a dual license so code and educational prose can be shared cleanly:
+
+- **Code, scripts, manifests, and configuration files** (`*.sh`, `*.json`, YAML manifests, and verification scripts): licensed under the **Apache License, Version 2.0**.
+- **Text, scenario narratives, instructions, and Markdown documentation** (`*.md`, including `README.md`, `intro.md`, `step1.md`, `step2.md`, and `finish.md`): licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
