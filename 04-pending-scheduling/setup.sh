@@ -28,5 +28,5 @@ spec:
           image: busybox:1.36
           command: ["/bin/sh", "-c"]
           args:
-            - "while true; do echo 'analytics-engine running'; sleep 30; done"
+            - "while true; do echo 'analytics-engine running'; sleep 10; done"
 EOF

@@ -4,7 +4,7 @@ If you already solved the issue in Step 1, you can press **Check** now to verify
 
 ## 1. Check Pod Status
 
-Confirm the `analytics-engine` Pods are stuck in `Pending`:
+Confirm the `analytics-engine` Pod is stuck in `Pending`:
 
 `kubectl get pods`{{exec}}
 
@@ -30,7 +30,7 @@ Otherwise, remove `spec.template.spec.nodeSelector` directly using `kubectl patc
 
 ## 4. Rollout Status and Pod Verification
 
-Watch the rollout complete and confirm all Pods are `Running` and `1/1` ready:
+Watch the rollout complete and confirm the Pods is `Running` and `1/1` ready:
 
 `kubectl rollout status deployment/analytics-engine`{{exec}}
 

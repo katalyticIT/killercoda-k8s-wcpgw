@@ -1,6 +1,6 @@
 # Step 1: Investigate & Try Yourself
 
-Start by setting the `wcpgw-pending` namespace as your current context namespace so you do not have to pass `-n wcpgw-pending` on every command, then investigate why `analytics-engine` Pods stay in `Pending`.
+Start by setting the `wcpgw-pending` namespace as your current context namespace so you do not have to pass `-n wcpgw-pending` on every command, then investigate why `analytics-engine` Pod stay in `Pending`.
 
 ## Basic Commands to Use
 
@@ -32,6 +32,6 @@ Start by setting the `wcpgw-pending` namespace as your current context namespace
 
 1. Inspect a `Pending` Pod's YAML and events to see why the scheduler cannot place it on a node.
 2. Update the `analytics-engine` Deployment so its `nodeSelector` does not block scheduling (for example, remove `nodeSelector` or match an existing node label).
-3. Verify that all `analytics-engine` Pods transition from `Pending` to `Running` and `1/1` ready.
+3. Verify that the `analytics-engine` Pod transitions from `Pending` to `Running` and `1/1` ready.
 
 When you are ready, move on to **Step 2: Guided Solution**—no check is required to proceed.
