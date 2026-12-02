@@ -1,0 +1,27 @@
+{
+  "title": "06. What Could Possibly Go Wrong? Failed Liveness & Readiness Probes",
+  "description": "Diagnose and fix Pods failing a readinessProbe due to an incorrect health endpoint path.",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Investigate & Try Yourself",
+        "text": "step1.md"
+      },
+      {
+        "title": "Guided Solution",
+        "text": "step2.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  }
+}
