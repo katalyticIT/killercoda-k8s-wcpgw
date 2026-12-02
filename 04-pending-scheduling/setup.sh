@@ -12,7 +12,7 @@ metadata:
   labels:
     app: analytics-engine
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: analytics-engine
