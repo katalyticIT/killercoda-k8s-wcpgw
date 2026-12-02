@@ -1,8 +1,4 @@
----
 
-### `01-err-image-pull/step2.md`
-
-```markdown
 # Step 2: Guided Solution
 
 Follow the commands below in order by clicking each command block to run it in the terminal.
@@ -39,3 +35,4 @@ Watch the rollout complete and verify all Pods are `Running` and `1/1` ready:
 
 - `ErrImagePull` is the immediate pull failure; `ImagePullBackOff` means Kubernetes is backing off before retrying to avoid hammering the registry.
 - Always check `kubectl describe pod` events first—the message tells you whether it is a **manifest/tag error**, **authentication (`401`/`403`)**, **rate limit (`429`)**, or **network timeout**.
+
