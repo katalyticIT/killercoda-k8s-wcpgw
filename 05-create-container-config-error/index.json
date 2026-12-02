@@ -1,0 +1,27 @@
+{
+  "title": "05. What Could Possibly Go Wrong? CreateContainerConfigError",
+  "description": "Diagnose and fix Pods stuck in CreateContainerConfigError caused by a missing ConfigMap.",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Investigate & Try Yourself",
+        "text": "step1.md"
+      },
+      {
+        "title": "Guided Solution",
+        "text": "step2.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  }
+}
