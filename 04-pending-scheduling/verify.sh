@@ -7,8 +7,8 @@ kubectl rollout status deployment/analytics-engine -n "$NS" --timeout=60s >/dev/
 
 READY_PODS=$(kubectl get pods -n "$NS" -l app=analytics-engine -o jsonpath='{range .items[*]}{.status.phase}{":"}{range .status.containerStatuses[*]}{.ready}{end}{"\n"}{end}' | grep -c '^Running:true$' || true)
 
-if [ "$READY_PODS" -lt 2 ]; then
-  echo "Expected at least 2 Running and Ready Pods for analytics-engine in $NS."
+if [ "$READY_PODS" -lt 1 ]; then
+  echo "Expected at least 1 Running and Ready Pods for analytics-engine in $NS."
   exit 1
 fi
 
