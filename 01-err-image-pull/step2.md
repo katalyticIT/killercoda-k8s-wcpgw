@@ -37,4 +37,8 @@ Watch the rollout complete and verify all Pods are `Running` and `1/1` ready:
 ## Key Takeaway
 
 - `ErrImagePull` is the immediate pull failure; `ImagePullBackOff` means Kubernetes is backing off before retrying to avoid hammering the registry.
-- Always check `kubectl describe pod` events first—the message tells you whether it is a **manifest/tag error**, **authentication (`401`/`403`)**, **rate limit (`429`)**, or **network timeout**.
+- **Always check `kubectl describe pod` events first** — the message tells you whether it is a
+  - *manifest/tag error*,
+  - *authentication (`401`/`403`)*,
+  - *rate limit (`429`)*, or
+  - *network timeout*.
