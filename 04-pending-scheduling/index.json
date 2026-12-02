@@ -1,0 +1,27 @@
+{
+  "title": "04. What Could Possibly Go Wrong? Pending Pods & Scheduling",
+  "description": "Diagnose and fix a Deployment stuck in Pending caused by an unsatisfiable nodeSelector constraint.",
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  },
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Investigate & Try Yourself",
+        "text": "step1.md"
+      },
+      {
+        "title": "Guided Solution",
+        "text": "step2.md",
+        "verify": "verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  }
+}
