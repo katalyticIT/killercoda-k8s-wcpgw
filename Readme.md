@@ -1,9 +1,12 @@
 # What Could Possibly Go Wrong? — Kubernetes Scenarios (`killercoda-k8s-wcpgw`)
 
-Hands-on KillerCoda scenarios designed for **application operators, testers, and developers** to practice diagnosing and fixing common Kubernetes failures in real-world workflows.
+Hands-on KillerCoda scenarios designed for **application operators, testers, and developers** to
+practice diagnosing and fixing common Kubernetes failures in real-world workflows.
 
 - **Repository:** `git@github.com:katalyticIT/killercoda-k8s-wcpgw.git`
 - **KillerCoda Collection:** `https://killercoda.com/creator/scenarios/what-could-possibly-go-wrong`
+
+![failed-container-image](img/what-could-possibly-have-gone-wrong-2_800x447.jpeg)
 
 ## How Each Scenario Is Structured
 
