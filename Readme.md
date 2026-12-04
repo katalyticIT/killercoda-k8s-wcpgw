@@ -1,4 +1,6 @@
-# What Could Possibly Have Gone Wrong? — Kubernetes Scenarios (`killercoda-k8s-wcpgw`)
+# What Could Possibly Have Gone Wrong?
+
+## Exercises for beginners on troubleshooting in Kubernetes
 
 Hands-on KillerCoda scenarios designed for **application operators, testers, and developers** to
 practice diagnosing and fixing common Kubernetes failures in real-world workflows.
